@@ -83,8 +83,10 @@ figcaption { margin-top: 10px; color: var(--muted); text-align: center; font-siz
 .prose { max-width: 690px; margin-block: 46px 80px; }
 .prose h1 { margin-bottom: 16px; }
 .prose h2 { margin-top: 24px; }
-.prose p { color: var(--muted); }
+.prose :is(p, ol) { color: var(--muted); }
 .prose p + p { margin-top: 10px; }
+.prose ol { margin-block: 10px; padding-inline-start: 1.35rem; }
+.prose li + li { margin-top: 6px; }
 .prose a { color: var(--primary); }
 
 @media (max-width: 700px) {
