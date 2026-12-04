@@ -1,37 +1,172 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Privacy — Class Crew</title>
-  <link rel="icon" href="../assets/icon.png">
-  <link rel="stylesheet" href="../assets/site.css">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="frame header"><a class="brand" href="../"><img src="../assets/icon.png" width="32" height="32" alt="">Class Crew</a><nav aria-label="Main"><a href="../#how">How it works</a></nav></header>
-  <main class="frame prose" id="main">
-    <h1>Class Crew privacy</h1>
-    <p>This page explains how Class Crew handles information on the website and during the private app pilot.</p>
-    <h2>Visiting this website</h2>
-    <p>The website has no sign-up form, advertising, or analytics. It uses your device’s fonts and serves its images from the same site. Class Crew does not set cookies on these pages.</p>
-    <p>GitHub Pages hosts the website. GitHub may log information such as your IP address when it delivers the site. Read the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> for details.</p>
-    <h2>Your Class Crew account</h2>
-    <p>Class Crew uses your name, email address and membership choice to run your account, help you find friends and show the booking links available for your membership. If you use email sign-in, Class Crew stores a password hash. Class Crew also stores friend requests, accepted friendships and the reports you send. If phone notifications are enabled, a device token lets Class Crew send booking alerts.</p>
-    <p>Turning off phone notifications in Class Crew or signing out removes the phone registration for that session and its delivery receipts from the live service. To protect sign-in, the app service uses the network address of a request to count recent failed password attempts. It keeps these counters in server memory.</p>
-    <h2>Booking emails and sharing</h2>
-    <p>Class Crew extracts the class, studio, time and booking status from the booking emails you import. Accepted friends can see your shared upcoming classes and your display name. Booking links open the provider, where you use your own membership to make or cancel a reservation.</p>
-    <p>Cloudflare receives forwarded messages and records delivery details such as the sender, recipient and subject. Cloudflare’s published retention for Email Service analytics is 31 days. <a href="https://developers.cloudflare.com/email-service/observability/metrics-analytics/">Cloudflare’s Email Service documentation</a></p>
-    <p>The Class Crew app service processes email contents in memory and stores the booking details it extracts. Fly.io runs the service in Frankfurt. Fly.io says that application logs are available for seven days, an archive is kept for 30 days, and sampled network traces can contain IP addresses and are kept for up to 60 days. <a href="https://fly.io/legal/security-questionnaire/">Fly.io’s data handling and retention</a></p>
-    <h2>Gmail testing</h2>
-    <p>Invited testers can grant Class Crew read-only access to their Gmail mailbox. Class Crew searches by sender, subject and date. It checks the From and Subject headers before reading the contents of matching booking emails, reminders and cancellations from EGYM Wellpass, Urban Sports Club and ClassPass. Before connecting, you confirm that upcoming bookings imported from Gmail will be shared with accepted friends. Class Crew stores the access credential in encrypted form so the pilot can check for new booking emails while the app is closed.</p>
-    <p>Use <strong>Settings → Booking email → Disconnect Gmail</strong> to stop future imports, remove the stored access credential and request that Google revoke the connection. Imported bookings and the record used to avoid importing the same messages again stay in your Class Crew account until deletion.</p>
-    <p>Class Crew’s use of Google data follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a> and its <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy#limited-use">Limited Use requirements</a>.</p>
-    <h2>Deleting your account and getting help</h2>
-    <p>Choose <strong>Settings → Delete account</strong> to remove your account, bookings, friend relationships, sign-in sessions, device registrations, Gmail connection data and the reports you filed from the live service. Reports filed by other members can remain for follow-up, with their links to your deleted account or bookings removed. Fly.io stores encrypted volume snapshots in the United States. Class Crew’s snapshots are kept for five days.</p>
-    <p>For help, a privacy question or a request about your data, email <a href="mailto:support@classcrew.fit">support@classcrew.fit</a>.</p>
-  </main>
-  <footer class="frame footer"><nav aria-label="Information"><a href="./" aria-current="page">Privacy</a><a href="../support/">Support</a></nav></footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e5" />
+    <title>Privacy — Class Crew</title>
+    <link rel="icon" href="../assets/icon.png" />
+    <script src="../assets/appearance.js"></script>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="frame header">
+      <a class="brand" href="../">Class Crew</a>
+      <nav aria-label="Main">
+        <a href="../#how">How it works</a>
+        <button
+          class="appearance-toggle"
+          type="button"
+          data-appearance-toggle
+          hidden
+        >
+          Dark mode
+        </button>
+      </nav>
+    </header>
+    <main class="frame prose" id="main">
+      <h1>Class Crew privacy</h1>
+      <p>
+        This page explains how Class Crew handles information on the website and
+        during the private app pilot.
+      </p>
+      <h2>Visiting this website</h2>
+      <p>
+        The website has no sign-up form, advertising, or analytics. It serves
+        fonts and images from the same site. Class Crew does not set cookies on
+        these pages. Your browser saves the appearance you choose on your
+        device.
+      </p>
+      <p>
+        GitHub Pages hosts the website. GitHub may log information such as your
+        IP address when it delivers the site. Read the
+        <a
+          href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          >GitHub privacy statement</a
+        >
+        for details.
+      </p>
+      <h2>Your Class Crew account</h2>
+      <p>
+        Class Crew uses your name, email address and membership choice to run
+        your account, help you find friends and show the booking links available
+        for your membership. If you use email sign-in, Class Crew stores a
+        password hash. Class Crew also stores friend requests, accepted
+        friendships and the reports you send. If phone notifications are
+        enabled, a device token lets Class Crew send booking alerts.
+      </p>
+      <p>
+        When you request a signup or password recovery code, Class Crew uses
+        Resend to deliver the message. Resend receives your email address and
+        the message containing your one-time code. The code expires after 15
+        minutes. Resend stores email content and delivery logs in the United
+        States and publishes a 30-day retention period for its standard plans.
+        <a href="https://resend.com/security/gdpr"
+          >Resend’s data handling and retention</a
+        >
+      </p>
+      <p>
+        If you enable iPhone notifications, Class Crew sends your device token
+        and a generic booking alert to Apple Push Notification service. You can
+        open Class Crew to see the booking details.
+        <a
+          href="https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns"
+          >Apple Push Notification service documentation</a
+        >
+      </p>
+      <p>
+        Turning off phone notifications in Class Crew or signing out removes the
+        phone registration for that session and its delivery receipts from the
+        live service. To protect sign-in, the app service uses the network
+        address of a request to count recent failed password attempts. It keeps
+        these counters in server memory.
+      </p>
+      <h2>Booking emails and sharing</h2>
+      <p>
+        Class Crew extracts the class, studio, time and booking status from the
+        booking emails you import. Accepted friends can see your shared upcoming
+        classes and your display name. Booking links open the provider, where
+        you use your own membership to make or cancel a reservation.
+      </p>
+      <p>
+        Cloudflare receives forwarded messages and records delivery details such
+        as the sender, recipient and subject. Cloudflare’s published retention
+        for Email Service analytics is 31 days.
+        <a
+          href="https://developers.cloudflare.com/email-service/observability/metrics-analytics/"
+          >Cloudflare’s Email Service documentation</a
+        >
+      </p>
+      <p>
+        When you start Gmail forwarding verification in Class Crew, Google sends
+        a message to your Class Crew forwarding address. Class Crew checks the
+        Google sender, the forwarding address, the message authentication result
+        and the link. Class Crew holds the link in server memory so you can open
+        it from your signed-in account during the 15-minute setup window. The
+        link is excluded from backups. You complete confirmation on Google’s
+        page.
+      </p>
+      <p>
+        The Class Crew app service processes email contents in memory and stores
+        the booking details it extracts. Fly.io runs the service in Frankfurt.
+        Fly.io says that application logs are available for seven days, an
+        archive is kept for 30 days, and sampled network traces can contain IP
+        addresses and are kept for up to 60 days.
+        <a href="https://fly.io/legal/security-questionnaire/"
+          >Fly.io’s data handling and retention</a
+        >
+      </p>
+      <h2>Gmail testing</h2>
+      <p>
+        Invited testers can grant Class Crew read-only access to their Gmail
+        mailbox. Class Crew searches by sender, subject and date. It checks the
+        From and Subject headers before reading the contents of matching booking
+        emails, reminders and cancellations from EGYM Wellpass, Urban Sports
+        Club and ClassPass. Before connecting, you confirm that upcoming
+        bookings imported from Gmail will be shared with accepted friends. Class
+        Crew stores the access credential in encrypted form so the pilot can
+        check for new booking emails while the app is closed.
+      </p>
+      <p>
+        Use <strong>Settings → Booking email → Disconnect Gmail</strong> to stop
+        future imports, remove the stored access credential and request that
+        Google revoke the connection. Imported bookings and the record used to
+        avoid importing the same messages again stay in your Class Crew account
+        until deletion.
+      </p>
+      <p>
+        Class Crew’s use of Google data follows the
+        <a
+          href="https://developers.google.com/terms/api-services-user-data-policy"
+          >Google API Services User Data Policy</a
+        >
+        and its
+        <a
+          href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy#limited-use"
+          >Limited Use requirements</a
+        >.
+      </p>
+      <h2>Deleting your account and getting help</h2>
+      <p>
+        Choose <strong>Settings → Delete account</strong> to remove your
+        account, bookings, friend relationships, sign-in sessions, device
+        registrations, Gmail connection data and the reports you filed from the
+        live service. Reports filed by other members can remain for follow-up,
+        with their links to your deleted account or bookings removed. Fly.io
+        stores encrypted volume snapshots in the United States. Class Crew’s
+        snapshots are kept for five days.
+      </p>
+      <p>
+        For help, a privacy question or a request about your data, email
+        <a href="mailto:support@classcrew.fit">support@classcrew.fit</a>.
+      </p>
+    </main>
+    <footer class="frame footer">
+      <nav aria-label="Information">
+        <a href="./" aria-current="page">Privacy</a
+        ><a href="../support/">Support</a>
+      </nav>
+    </footer>
+  </body>
 </html>

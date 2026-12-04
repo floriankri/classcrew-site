@@ -1,72 +1,136 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sports are more fun together. See what your friends have booked and join them with the fitness membership you already use.">
-  <meta name="theme-color" content="#ffffff">
-  <title>Class Crew — Train together</title>
-  <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="assets/site.css">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="frame header">
-    <a class="brand" href="./" aria-label="Class Crew home"><img src="assets/icon.png" width="32" height="32" alt="">Class Crew</a>
-    <nav aria-label="Main"><a href="#how">How it works</a></nav>
-  </header>
-  <main id="main">
-    <section class="frame hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <p class="status">iPhone app in private testing</p>
-        <h1 id="headline">Sports are more <span>fun together.</span></h1>
-        <p class="intro">See what your friends have booked and join them with the fitness membership you already use.</p>
-        <a class="button" href="#how">See how it works <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="preview" aria-label="Example Crew feed showing two booked fitness classes and who’s going">
-        <div class="app-preview" aria-hidden="true">
-          <div class="app-head">
-            <div><span class="app-label">Class Crew</span><p>Crew classes</p></div>
-            <div class="app-tools">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 2h3.4l.6 2.8 2 .9 2.4-1.6 2.4 2.4-1.6 2.4.9 2 2.6.6v3.4l-2.6.6-.9 2 1.6 2.4-2.4 2.4-2.4-1.6-2 .9-.6 2.4h-3.4l-.6-2.4-2-.9-2.4 1.6-2.4-2.4 1.6-2.4-.9-2-2.6-.6v-3.4l2.6-.6.9-2L3 6.5l2.4-2.4 2.4 1.6 2-.9z" transform="translate(2.4 .3) scale(.8)"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-          </div>
-          <div class="class">
-            <div class="card-title">
-              <span class="tone-icon brand-tone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h.01M12 15h.01M15 15h.01"/></svg></span>
-              <div><strong>HYROX Training</strong><small>Eastside Training Club</small></div>
-            </div>
-            <p class="class-time">Tuesday at 18:30</p>
-            <div class="attendance">
-              <div class="attendees"><span class="viewer">JS</span><span>AK</span></div>
-              <span class="class-action booked">✓ &nbsp;Booked</span>
-            </div>
-          </div>
-          <div class="class">
-            <div class="card-title">
-              <span class="tone-icon brand-tone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5h.01M12 15h.01M15 15h.01"/></svg></span>
-              <div><strong>Reformer Pilates</strong><small>Studio Mitte</small></div>
-            </div>
-            <p class="class-time">Thursday at 19:00</p>
-            <div class="attendance">
-              <div class="attendees"><span>AK</span></div>
-              <span class="class-action join">Book on ClassPass &nbsp;↗</span>
-            </div>
-          </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sports are more fun together. See what your friends have booked and join them with the fitness membership you already use."
+    />
+    <meta name="theme-color" content="#f3f0e5" />
+    <title>Class Crew — Train together</title>
+    <link rel="icon" href="assets/icon.png" />
+    <script src="assets/appearance.js"></script>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="frame header">
+      <a class="brand" href="./" aria-label="Class Crew home">Class Crew</a>
+      <button
+        class="appearance-toggle"
+        type="button"
+        data-appearance-toggle
+        hidden
+      >
+        Dark mode
+      </button>
+    </header>
+    <main id="main">
+      <section class="frame hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <h1 id="headline">
+            Sports are more <span class="hero-mark">fun together.</span>
+          </h1>
+          <p class="intro">
+            See what your friends booked and join them with the fitness
+            membership you already have.
+          </p>
+          <a class="button" href="#how"
+            >How it works <span aria-hidden="true">↓</span></a
+          >
+          <p class="status">iPhone app in private testing</p>
         </div>
-        <figcaption>Example Crew feed</figcaption>
-      </figure>
-    </section>
-    <section class="frame how" id="how" aria-labelledby="how-title">
-      <div class="how-heading"><h2 id="how-title">How it works</h2><p>Designed for EGYM Wellpass, Urban Sports Club and ClassPass.</p></div>
-      <ol class="steps">
-        <li class="brand-tone"><span class="tone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7"/></svg></span><h3>Add a booking</h3><p>Import a booking confirmation from your provider. Class Crew picks out the class, studio and time.</p></li>
-        <li class="positive-tone"><span class="tone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg></span><h3>See who’s going</h3><p>You and your accepted friends get one view of who’s booked into each upcoming class.</p></li>
-        <li class="info-tone"><span class="tone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6m0-6-9 9m6 1v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span><h3>Book with your membership</h3><p>Open the available booking link for your membership and reserve your spot with the provider.</p></li>
-      </ol>
-    </section>
-  </main>
-  <footer class="frame footer"><nav aria-label="Information"><a href="privacy/">Privacy</a><a href="support/">Support</a></nav></footer>
-</body>
+        <figure class="preview" aria-labelledby="preview-caption">
+          <div class="app-preview">
+            <p class="app-title">Crew</p>
+            <div class="activity">
+              <span class="avatar" aria-hidden="true">JC</span>
+              <div>
+                <strong>Jamie Chen booked a class</strong
+                ><small>Reformer Pilates</small>
+              </div>
+            </div>
+            <div class="session">
+              <p class="day">Tuesday</p>
+              <div class="class-details">
+                <p class="class-time"><strong>6:30 pm</strong><small>7:30 pm</small></p>
+                <div>
+                  <p class="class-name">HYROX Training</p>
+                  <p class="venue">Eastside Training Club</p>
+                </div>
+              </div>
+              <div class="attendance">
+                <div class="going">
+                  <div class="avatars" aria-hidden="true">
+                    <span class="avatar viewer">AM</span
+                    ><span class="avatar">JC</span>
+                  </div>
+                  <p>You &amp; Jamie</p>
+                </div>
+                <span class="class-action booked"
+                  ><span aria-hidden="true">✓</span> Booked</span
+                >
+              </div>
+            </div>
+            <div class="session">
+              <p class="day">Thursday</p>
+              <div class="class-details">
+                <p class="class-time"><strong>7:00 pm</strong><small>7:50 pm</small></p>
+                <div>
+                  <p class="class-name">Reformer Pilates</p>
+                  <p class="venue">Studio Mitte</p>
+                </div>
+              </div>
+              <div class="attendance">
+                <div class="going">
+                  <div class="avatars" aria-hidden="true">
+                    <span class="avatar">JC</span
+                    ><span class="avatar friend">SR</span>
+                  </div>
+                  <p>Jamie &amp; Sam</p>
+                </div>
+                <span class="class-action join">Book on ClassPass</span>
+              </div>
+            </div>
+          </div>
+          <figcaption id="preview-caption">Example Crew feed</figcaption>
+        </figure>
+      </section>
+      <section class="frame how" id="how" aria-labelledby="how-title">
+        <div class="how-heading">
+          <h2 id="how-title">How it works</h2>
+          <p>For EGYM Wellpass, Urban Sports Club and ClassPass bookings.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Add a booking</h3>
+            <p>
+              Forward your booking confirmation. Class Crew picks out the class,
+              studio and time.
+            </p>
+          </li>
+          <li>
+            <h3>See who’s going</h3>
+            <p>
+              You and your accepted friends can see who’s booked into each
+              class.
+            </p>
+          </li>
+          <li>
+            <h3>Join your friends</h3>
+            <p>
+              When a booking link is available for your membership, open it and
+              reserve with your provider.
+            </p>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="frame footer">
+      <nav aria-label="Information">
+        <a href="privacy/">Privacy</a><a href="support/">Support</a>
+      </nav>
+    </footer>
+  </body>
 </html>
