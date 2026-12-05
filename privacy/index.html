@@ -121,16 +121,18 @@
         From and Subject headers before reading the contents of matching booking
         emails, reminders and cancellations from EGYM Wellpass, Urban Sports
         Club and ClassPass. Before connecting, you confirm that upcoming
-        bookings imported from Gmail will be shared with accepted friends. Class
-        Crew stores the access credential in encrypted form so the pilot can
-        check for new booking emails while the app is closed.
+        bookings imported from Gmail will be shared with accepted friends.
+        Clerk manages the Google grant for a Clerk Gmail connection. Class Crew
+        requests a short-lived access token at each check and uses it in memory.
+        An existing direct Google connection uses an encrypted refresh token.
       </p>
       <p>
         Use <strong>Settings → Booking email → Disconnect Gmail</strong> to stop
-        future imports, remove the stored access credential and request that
-        Google revoke the connection. Imported bookings and the record used to
-        avoid importing the same messages again stay in your Class Crew account
-        until deletion.
+        future imports. For a Clerk Gmail connection, you can remove access in
+        your <a href="https://myaccount.google.com/connections">Google Account settings</a>.
+        For a direct connection, Class Crew removes its stored credential and
+        requests that Google revoke access. Imported bookings and the record
+        used to avoid repeat imports stay in your Class Crew account until deletion.
       </p>
       <p>
         Class Crew’s use of Google data follows the
