@@ -51,14 +51,21 @@
       <p>
         Class Crew uses your name, email address and membership choice to run
         your account, help you find friends and show the booking links available
-        for your membership. If you use email sign-in, Class Crew stores a
-        password hash. Class Crew also stores friend requests, accepted
+        for your membership. Class Crew stores a password hash for accounts
+        created with a password. Class Crew also stores friend requests, accepted
         friendships and the reports you send. If phone notifications are
         enabled, a device token lets Class Crew send booking alerts.
       </p>
       <p>
-        When you request a signup or password recovery code, Class Crew uses
-        Resend to deliver the message. Resend receives your email address and
+        Class Crew uses Clerk for email-code sign-up and sign-in. Clerk
+        processes the email address you enter and authentication data to send
+        the code and verify your sign-in. Class Crew keeps your profile,
+        bookings and friends in its own service.
+        <a href="https://clerk.com/legal/dpa">Clerk’s data processing addendum</a>
+      </p>
+      <p>
+        Earlier pilot builds use Resend to deliver signup and password recovery
+        codes. Resend receives your email address and
         the message containing your one-time code. The code expires after 15
         minutes. Resend stores email content and delivery logs in the United
         States and publishes a 30-day retention period for its standard plans.
