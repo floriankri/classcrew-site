@@ -48,23 +48,33 @@
         and account-deletion requests are handled through Supabase. Accepted
         friends can see your Crew display name and connection to them. We use
         this data to maintain your account, deliver invitations, and respond
-        to safety and deletion requests. Plans and Wellpass session data stay
-        on your device.
+        to safety and deletion requests. For confirmed upcoming Wellpass
+        bookings that you share with accepted Crew friends, Supabase stores a
+        limited projection: the title, venue, class ID, start and end time,
+        time zone and last sync time. Past classes stop displaying; when a
+        future cancellation is observed at the next sync, it disappears. A
+        removed or blocked friend loses access to this shared data.
       </p>
       <h2>Wellpass and device-local data</h2>
       <p>
         When you connect Wellpass, the app sends your sign-in details directly
         to Wellpass’s authentication service, which uses Google Firebase.
-        The Wellpass session is kept in the iOS Keychain on this device. Plans
-        and studio favorites are kept on the device so you can organize your
-        own classes; they are not a cloud copy of your Wellpass membership.
+        The Wellpass session is kept in the iOS Keychain on this device. Your
+        tokens, studio favorites, personal plans and booking references remain
+        device-local. Your Wellpass password is submitted directly to
+        Wellpass and is not stored in Supabase or shared with friends. The
+        limited shared booking projection described above is separate from
+        those private values.
       </p>
       <p>
         Class Crew reads the Wellpass studios, classes and booking state needed
         for the app. A confirmed booking is a Wellpass reservation. For
         eligible classes, you can approve a watch to book when a spot becomes
-        available under the conditions you reviewed. The app checks while it
-        is open and lets you stop the watch at any time.
+        available under the conditions you reviewed. Hourly checks are a
+        scheduling target subject to iOS scheduling and access to the secure
+        session. Availability checks read the provider state; approved booking
+        execution runs in Class Crew while the app is active. You can stop the
+        watch at any time.
         Wellpass remains responsible for your membership, availability,
         reservations and applicable cancellation or no-show terms.
       </p>
