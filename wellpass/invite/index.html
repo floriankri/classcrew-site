@@ -76,21 +76,9 @@
       button:hover { background: var(--accent-hover); }
       button.secondary { border: 1px solid var(--border); background: transparent; color: var(--ink); }
       button.secondary:hover { background: var(--inset); }
-      .manual { margin-top: 24px; padding: 16px; border-radius: 12px; background: var(--inset); }
-      .manual p { margin: 0; font-size: .9rem; }
-      code {
-        display: block;
-        overflow-wrap: anywhere;
-        margin-top: 12px;
-        padding: 10px;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--paper);
-        color: var(--ink);
-        font: .78rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
-        user-select: all;
-      }
       .status { min-height: 1.5em; margin-top: 12px; font-size: .88rem; }
+      .install-note { margin-top: 16px; font-size: .88rem; }
+      .install-note a { color: var(--ink); font-weight: 650; }
       .error { color: #a51d24; }
       .footer { margin-top: 24px; padding-bottom: 28px; color: var(--muted); font-size: .88rem; text-align: center; }
       .footer a { margin-inline: 8px; }
@@ -119,11 +107,11 @@
         <div id="valid" class="actions" hidden>
           <button id="open" type="button">Open in Class Crew</button>
           <button id="copy" class="secondary" type="button">Copy link for Class Crew</button>
-          <div class="manual">
-            <p>If the app does not open, copy this link and paste it into Friends → Have an invite? in Class Crew.</p>
-            <code id="app-link" tabindex="0"></code>
-            <div id="copy-status" class="status" aria-live="polite"></div>
-          </div>
+          <div id="copy-status" class="status" aria-live="polite"></div>
+          <p class="install-note">
+            The iPhone app is currently in TestFlight. You’ll need a TestFlight invitation to install it.
+            <a href="https://apps.apple.com/app/testflight/id899247664">Get TestFlight</a>
+          </p>
         </div>
       </section>
     </main>
@@ -137,7 +125,6 @@
         const valid = document.getElementById('valid');
         const open = document.getElementById('open');
         const copy = document.getElementById('copy');
-        const appLink = document.getElementById('app-link');
         const copyStatus = document.getElementById('copy-status');
         let deepLink = '';
 
@@ -150,7 +137,6 @@
             ? 'Someone invited you to join their crew. Open Class Crew to review the invitation.'
             : 'This invite link is incomplete. Ask your friend to send a new one.';
           message.classList.toggle('error', !token);
-          appLink.textContent = deepLink;
           copyStatus.textContent = '';
         }
         showInvite();
@@ -171,15 +157,21 @@
           }
           if (link !== deepLink) return;
           if (!copied) {
-            const selection = window.getSelection();
-            const range = document.createRange();
-            range.selectNodeContents(appLink);
-            selection.removeAllRanges();
-            selection.addRange(range);
+            const fallback = document.createElement('textarea');
+            fallback.value = link;
+            fallback.setAttribute('readonly', '');
+            fallback.setAttribute('aria-hidden', 'true');
+            fallback.style.position = 'fixed';
+            fallback.style.opacity = '0';
+            fallback.style.pointerEvents = 'none';
+            document.body.appendChild(fallback);
+            fallback.select();
             try { copied = document.execCommand('copy'); } catch (_) {}
-            selection.removeAllRanges();
+            fallback.remove();
           }
-          copyStatus.textContent = copied ? 'Copied. Paste the link into Friends → Have an invite?' : 'Select the link above and copy it manually.';
+          copyStatus.textContent = copied
+            ? 'Copied. Paste the link into Friends → Have an invite?'
+            : 'Copy was blocked. Please try again or use your browser’s copy action.';
         });
       })();
     </script>
