@@ -118,7 +118,7 @@
         <p id="message">Checking this invite link…</p>
         <div id="valid" class="actions" hidden>
           <button id="open" type="button">Open in Class Crew</button>
-          <button id="copy" class="secondary" type="button">Copy invite link</button>
+          <button id="copy" class="secondary" type="button">Copy link for Class Crew</button>
           <div class="manual">
             <p>If the app does not open, copy this link and paste it into Friends → Have an invite? in Class Crew.</p>
             <code id="app-link" tabindex="0"></code>
@@ -148,9 +148,8 @@
 
         // The fragment stays in the browser until the user opens or copies the invite.
         const deepLink = `classcrew://invite#token=${token}`;
-        const inviteLink = `${window.location.origin}${window.location.pathname}#token=${token}`;
         message.textContent = 'Someone invited you to join their crew. Open Class Crew to review the invitation.';
-        appLink.textContent = inviteLink;
+        appLink.textContent = deepLink;
         valid.hidden = false;
 
         open.addEventListener('click', () => {
@@ -160,7 +159,7 @@
           let copied = false;
           if (navigator.clipboard && window.isSecureContext) {
             try {
-              await navigator.clipboard.writeText(inviteLink);
+              await navigator.clipboard.writeText(deepLink);
               copied = true;
             } catch (_) {}
           }
