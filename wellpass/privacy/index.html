@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e5" />
+    <title>Privacy — Class Crew Wellpass edition</title>
+    <link rel="icon" href="../../assets/icon.png" />
+    <script src="../../assets/appearance.js"></script>
+    <link rel="stylesheet" href="../../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="frame header">
+      <a class="brand" href="../../">Class Crew</a>
+      <nav aria-label="Main">
+        <a href="../../#how">How it works</a>
+        <button class="appearance-toggle" type="button" data-appearance-toggle hidden>
+          Dark mode
+        </button>
+      </nav>
+    </header>
+    <main class="frame prose" id="main">
+      <h1>Class Crew Wellpass privacy</h1>
+      <p>
+        This page describes the Wellpass edition of Class Crew. It covers the
+        app account, Crew features and the device-local information used to
+        organize Wellpass classes.
+      </p>
+      <h2>Visiting this website</h2>
+      <p>
+        These static pages have no sign-up form, advertising or analytics. They
+        do not set cookies; your browser stores only the appearance choice on
+        your device. GitHub Pages hosts the site and may log technical
+        information such as your IP address when serving a page.
+      </p>
+      <h2>Class Crew identity</h2>
+      <p>
+        Class Crew uses Clerk email codes for account sign-in. Clerk receives
+        the email address and authentication data needed to send and verify a
+        one-time code. This identity is shared with the separate email-import
+        edition of Class Crew. Class Crew uses the resulting account identity
+        for Crew features; it does not use it as your Wellpass membership.
+      </p>
+      <h2>Crew and Supabase</h2>
+      <p>
+        Crew profile information, invitations, friendships, blocks, reports
+        and account-deletion requests are handled through Supabase. Accepted
+        friends can see your Crew display name and connection to them. We use
+        this data to maintain your account, deliver invitations, and respond
+        to safety and deletion requests. Plans and Wellpass session data stay
+        on your device.
+      </p>
+      <h2>Wellpass and device-local data</h2>
+      <p>
+        When you connect Wellpass, the app sends your sign-in details directly
+        to Wellpass’s authentication service, which uses Google Firebase.
+        The Wellpass session is kept in the iOS Keychain on this device. Plans
+        and studio favorites are kept on the device so you can organize your
+        own classes; they are not a cloud copy of your Wellpass membership.
+      </p>
+      <p>
+        Class Crew reads the Wellpass studios, classes and booking state needed
+        for the app. A confirmed booking is a Wellpass reservation. For
+        eligible classes, you can approve a watch to book when a spot becomes
+        available under the conditions you reviewed. The app checks while it
+        is open and lets you stop the watch at any time.
+        Wellpass remains responsible for your membership, availability,
+        reservations and applicable cancellation or no-show terms.
+      </p>
+      <h2>Account deletion</h2>
+      <p>
+        In the app, choose <strong>Settings → Your profile → Delete account</strong>
+        while signed in. Class Crew processes deletion of your Class Crew
+        sign-in and associated account data within 30 days and emails you
+        when it’s complete. Account records are retained while your account
+        is active. Wellpass manages membership and reservations separately.
+      </p>
+      <h2>Questions</h2>
+      <p>
+        For help, a privacy question or a request about your data, email
+        <a href="mailto:support@classcrew.fit">support@classcrew.fit</a>.
+      </p>
+    </main>
+    <footer class="frame footer">
+      <nav aria-label="Information">
+        <a href="./" aria-current="page">Privacy</a
+        ><a href="../support/">Support</a>
+      </nav>
+    </footer>
+  </body>
+</html>
