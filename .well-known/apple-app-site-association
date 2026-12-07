@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["LAUY34RP9T.com.classcrew"],
+        "components": [{ "/": "/wellpass/invite/" }]
+      }
+    ]
+  }
+}

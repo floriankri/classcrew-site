@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e5" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Open your invitation in Class Crew." />
+    <title>Class Crew invite</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --canvas: #f3f0e5;
+        --paper: #faf8f0;
+        --ink: #171914;
+        --accent: #dfff32;
+        --accent-hover: #c9eb18;
+        --muted: #62645a;
+        --border: #d9d6c9;
+        --inset: #e9e6d9;
+        font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+      }
+      a { color: inherit; text-underline-offset: .2em; }
+      :is(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+      .frame { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 78px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        color: var(--ink);
+        font: 900 italic 1.72rem/1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+        letter-spacing: .023em;
+        text-decoration: none;
+      }
+      .header a:last-child { color: var(--muted); font-size: .9rem; font-weight: 650; }
+      main { padding-block: clamp(48px, 10vw, 104px); }
+      .card {
+        width: min(100%, 600px);
+        margin-inline: auto;
+        padding: clamp(28px, 6vw, 56px);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        background: var(--paper);
+        box-shadow: 8px 8px 0 #d7d1bf;
+      }
+      h1 {
+        margin: 0;
+        font: 900 italic clamp(3.2rem, 11vw, 6.6rem)/.87 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+        letter-spacing: .023em;
+      }
+      p { margin: 20px 0 0; color: var(--muted); }
+      .actions { display: grid; gap: 12px; margin-top: 30px; }
+      button {
+        min-height: 50px;
+        padding: 11px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #171914;
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      button:hover { background: var(--accent-hover); }
+      button.secondary { border: 1px solid var(--border); background: transparent; color: var(--ink); }
+      button.secondary:hover { background: var(--inset); }
+      .manual { margin-top: 24px; padding: 16px; border-radius: 12px; background: var(--inset); }
+      .manual p { margin: 0; font-size: .9rem; }
+      code {
+        display: block;
+        overflow-wrap: anywhere;
+        margin-top: 12px;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink);
+        font: .78rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+        user-select: all;
+      }
+      .status { min-height: 1.5em; margin-top: 12px; font-size: .88rem; }
+      .error { color: #a51d24; }
+      .footer { margin-top: 24px; padding-bottom: 28px; color: var(--muted); font-size: .88rem; text-align: center; }
+      .footer a { margin-inline: 8px; }
+      [hidden] { display: none !important; }
+      @media (max-width: 520px) {
+        .frame { width: min(100% - 28px, 600px); }
+        .header { min-height: 64px; }
+        .card { padding: 28px 22px; box-shadow: 5px 5px 0 #d7d1bf; }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { color-scheme: dark; --canvas: #151713; --paper: #1b1e18; --ink: #f8f6ec; --muted: #b8b9ac; --border: #393c32; --inset: #272b22; --accent: #dfff32; --accent-hover: #edff78; }
+        .card { box-shadow: 8px 8px 0 #080a08; }
+        .error { color: #ff9a9f; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="frame header">
+      <a class="brand" href="https://classcrew.fit/">Class Crew</a>
+      <a href="https://classcrew.fit/wellpass/support/">Support</a>
+    </header>
+    <main class="frame">
+      <section class="card" aria-labelledby="title">
+        <h1 id="title">Join Class Crew</h1>
+        <p id="message">Checking this invite link…</p>
+        <div id="valid" class="actions" hidden>
+          <button id="open" type="button">Open in Class Crew</button>
+          <button id="copy" class="secondary" type="button">Copy invite link</button>
+          <div class="manual">
+            <p>If the app does not open, copy this link and paste it into Friends → Have an invite? in Class Crew.</p>
+            <code id="app-link" tabindex="0"></code>
+            <div id="copy-status" class="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="frame footer">
+      <a href="https://classcrew.fit/wellpass/privacy/">Privacy</a>
+      <a href="mailto:support@classcrew.fit">support@classcrew.fit</a>
+    </footer>
+    <script>
+      (() => {
+        const message = document.getElementById('message');
+        const valid = document.getElementById('valid');
+        const open = document.getElementById('open');
+        const copy = document.getElementById('copy');
+        const appLink = document.getElementById('app-link');
+        const copyStatus = document.getElementById('copy-status');
+        const token = /^#token=([0-9a-f]{64})$/.exec(window.location.hash)?.[1];
+        if (!token) {
+          message.textContent = 'This invite link is incomplete. Ask your friend to send a new one.';
+          message.classList.add('error');
+          return;
+        }
+
+        // The fragment stays in the browser until the user opens or copies the invite.
+        const deepLink = `classcrew://invite#token=${token}`;
+        const inviteLink = `${window.location.origin}${window.location.pathname}#token=${token}`;
+        message.textContent = 'Someone invited you to join their crew. Open Class Crew to review the invitation.';
+        appLink.textContent = inviteLink;
+        valid.hidden = false;
+
+        open.addEventListener('click', () => {
+          window.location.href = deepLink;
+        });
+        copy.addEventListener('click', async () => {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(inviteLink);
+              copied = true;
+            } catch (_) {}
+          }
+          if (!copied) {
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(appLink);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try { copied = document.execCommand('copy'); } catch (_) {}
+            selection.removeAllRanges();
+          }
+          copyStatus.textContent = copied ? 'Copied. Paste the link into Friends → Have an invite?' : 'Select the link above and copy it manually.';
+        });
+      })();
+    </script>
+  </body>
+</html>
