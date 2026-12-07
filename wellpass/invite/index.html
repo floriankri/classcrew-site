@@ -139,30 +139,37 @@
         const copy = document.getElementById('copy');
         const appLink = document.getElementById('app-link');
         const copyStatus = document.getElementById('copy-status');
-        const token = /^#token=([0-9a-f]{64})$/.exec(window.location.hash)?.[1];
-        if (!token) {
-          message.textContent = 'This invite link is incomplete. Ask your friend to send a new one.';
-          message.classList.add('error');
-          return;
-        }
+        let deepLink = '';
 
-        // The fragment stays in the browser until the user opens or copies the invite.
-        const deepLink = `classcrew://invite#token=${token}`;
-        message.textContent = 'Someone invited you to join their crew. Open Class Crew to review the invitation.';
-        appLink.textContent = deepLink;
-        valid.hidden = false;
+        function showInvite() {
+          const token = /^#token=([0-9a-f]{64})$/.exec(window.location.hash)?.[1];
+          // The fragment stays in the browser until the user opens or copies the invite.
+          deepLink = token ? `classcrew://invite#token=${token}` : '';
+          valid.hidden = !token;
+          message.textContent = token
+            ? 'Someone invited you to join their crew. Open Class Crew to review the invitation.'
+            : 'This invite link is incomplete. Ask your friend to send a new one.';
+          message.classList.toggle('error', !token);
+          appLink.textContent = deepLink;
+          copyStatus.textContent = '';
+        }
+        showInvite();
+        window.addEventListener('hashchange', showInvite);
 
         open.addEventListener('click', () => {
-          window.location.href = deepLink;
+          if (deepLink) window.location.href = deepLink;
         });
         copy.addEventListener('click', async () => {
+          const link = deepLink;
+          if (!link) return;
           let copied = false;
           if (navigator.clipboard && window.isSecureContext) {
             try {
-              await navigator.clipboard.writeText(deepLink);
+              await navigator.clipboard.writeText(link);
               copied = true;
             } catch (_) {}
           }
+          if (link !== deepLink) return;
           if (!copied) {
             const selection = window.getSelection();
             const range = document.createRange();
